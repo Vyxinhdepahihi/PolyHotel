@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poly Hotel</title>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"> </script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #D4EDF5;}
+    .navbar { background-color: #F99A12;}
+    .navbar a {  color: white !important; font-weight: bold; }
+    .carousel img { height: 400px; object-fit: cover; }
+    .card-img-top{ height: 250px; }
+    .commitment { background: white; border-radius: 10px; padding: 20px; text-align: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);  height: 100%;}
+    .booking-form { 
+      background: #ffffff; border: 2px solid #F99A12; border-radius: 10px;
+      padding: 30px; max-width: 900px; margin: auto; }
+    footer { background: #F99A12; color: white; text-align: center; padding: 20px 0; }
+   .carousel-indicators [data-bs-target] {background: transparent; border: 2px solid #F99A12;
+      width: 12px; height: 12px; border-radius: 50%; margin: 0 5px; }
+    .carousel-indicators .active { background: #F99A12; }
+</style>
+</head>
+<body>
+  <!-- Header -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand text-white" href="#">🏨 Poly Hotel</a>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Phòng</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Bài viết</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Liên hệ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Đăng ký</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+ <!-- Slideshow -->
+<div id="hotelCarousel" class="carousel slide" data-bs-ride="carousel">
+  <!-- Dấu tròn phân trang -->
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#hotelCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#hotelCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#hotelCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    <button type="button" data-bs-target="#hotelCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+    <button type="button" data-bs-target="#hotelCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
+  </div>
+
+  <!-- Slide ảnh -->
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="./images/slide1.jpg" class="d-block w-100" alt="Slide 1">
+    </div>
+    <div class="carousel-item">
+      <img src="./images/slide2.jpg" class="d-block w-100" alt="Slide 2">
+    </div>
+    <div class="carousel-item">
+      <img src="./images/slide3.jpg" class="d-block w-100" alt="Slide 3">
+    </div>
+    <div class="carousel-item">
+      <img src="./images/slide4.jpg" class="d-block w-100" alt="Slide 4">
+    </div>
+    <div class="carousel-item">
+      <img src="./images/slide5.jpg" class="d-block w-100" alt="Slide 5">
+    </div>
+     <div class="carousel-item">
+      <img src="./images/slide6.jpg" class="d-block w-100" alt="Slide 6">
+    </div>
+  </div>
+
+  <!-- Mũi tên trái/phải -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#hotelCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Trước</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#hotelCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Tiếp</span>
+  </button>
+</div>
+
+  <!-- Phòng khách sạn -->
+  <div class="container my-5">
+    <h2 class="text-center mb-4">Phòng Khách Sạn</h2>
+    <div class="row" id="room-list"></div>
+  </div>
+
+  <!-- Cam kết -->
+<div class="container my-5">
+  <h2 class="text-center mb-4">Cam Kết Của Poly Hotel</h2>
+  <div class="row g-4">
+    <div class="col-md-3">
+      <div class="text-center p-4 bg-white rounded shadow-sm h-100 border border-2 border-warning">
+        <div style="font-size: 40px; color: #F99A12;">💰</div>
+        <h5 class="mt-3">Giá Rẻ Nhất</h5>
+        <p class="text-muted">Cam kết mức giá cạnh tranh, phù hợp mọi ngân sách.</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="text-center p-4 bg-white rounded shadow-sm h-100 border border-2 border-info">
+        <div style="font-size: 40px; color: #F99A12;">🛏️</div>
+        <h5 class="mt-3">Phòng Đẹp & An Toàn</h5>
+        <p class="text-muted">Phòng sạch sẽ, nội thất tiện nghi, an ninh đảm bảo.</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="text-center p-4 bg-white rounded shadow-sm h-100 border border-2 border-warning">
+        <div style="font-size: 40px; color: #F99A12;">🌿</div>
+        <h5 class="mt-3">Thân Thiện Môi Trường</h5>
+        <p class="text-muted">Áp dụng các giải pháp xanh và tiết kiệm năng lượng.</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="text-center p-4 bg-white rounded shadow-sm h-100 border border-2 border-info">
+        <div style="font-size: 40px; color: #F99A12;">⭐</div>
+        <h5 class="mt-3">Dịch Vụ Chất Lượng</h5>
+        <p class="text-muted">Đội ngũ chuyên nghiệp, hỗ trợ khách hàng tận tình.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Form đặt phòng -->
+  <div class="container my-5">
+    <h2 class="text-center mb-3">Đặt phòng ngay</h2>
+    <div class="booking-form shadow-lg">
+      <form>
+        <div class="mb-3">
+          <label class="form-label">Ngày nhận phòng</label>
+          <input type="date" class="form-control shadow-none">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Ngày trả phòng</label>
+          <input type="date" class="form-control shadow-none">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Chọn phòng</label>
+          <select class="form-select shadow-none">
+            <option>Phòng đơn</option>
+            <option>Phòng đôi</option>
+            <option>Phòng VIP</option>
+          </select>
+        </div>
+      <!-- Dịch vụ bổ sung -->
+      <div class="mb-3 ">
+        <label class="form-label">Dịch vụ bổ sung</label>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" value="Spa/massage" id="spa">
+              <label class="form-check-label" for="spa">Spa/massage</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" value="Phòng gym" id="gym">
+              <label class="form-check-label" for="gym">Phòng gym</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" value="Hồ bơi" id="pool">
+              <label class="form-check-label" for="pool">Hồ bơi</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" value="Sauna/xông hơi" id="sauna">
+              <label class="form-check-label" for="sauna">Sauna/xông hơi</label>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" value="Giặt ủi" id="laundry">
+              <label class="form-check-label" for="laundry">Giặt ủi</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" value="Gọi báo thức" id="wakeUp">
+              <label class="form-check-label" for="wakeUp">Gọi báo thức</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" value="Thuê phòng họp" id="meetingRoom">
+              <label class="form-check-label" for="meetingRoom">Thuê phòng họp</label>
+            </div>
+          </div>
+        </div>
+         </div>
+        <button type="submit" class="btn btn-warning w-100">Đặt phòng</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bài viết nổi bật -->
+  <div class="container my-5">
+    <h2 class="text-center mb-4">Bài Viết Nổi Bật</h2>
+    <div class="row">
+      <!-- Lặp 8 bài viết -->
+      <script>
+        for(let i=1; i<=9; i++) {
+          document.write(`
+            <div class="col-md-4 mb-4">
+              <div class="card h-100">
+                <img src="./images/bv${i}.jpg" class="card-img-top" alt="Bài viết ${i}">
+                <div class="card-body">
+                  <h5 class="card-title">Bài viết ${i}</h5>
+                  <p class="card-text">Tóm tắt nội dung bài viết ${i}...</p>
+                </div>
+              </div>
+            </div>
+          `);
+        }
+      </script>
+    </div>
+  </div>
+
+<!-- Dịch vụ -->
+<div class="container my-5">
+  <h2 class="text-center mb-4">Dịch Vụ Của Chúng Tôi</h2>
+  <div class="row g-4">
+    <div class="col-md-3">
+      <div class="text-center p-4 bg-white rounded shadow-sm h-100">
+        <div style="font-size: 40px;">🍽️</div>
+        <h5 class="mt-3">Nhà hàng & Quầy bar</h5>
+        <p class="text-muted">Thưởng thức ẩm thực đa dạng và không gian sang trọng.</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="text-center p-4 bg-white rounded shadow-sm h-100">
+        <div style="font-size: 40px;">💪</div>
+        <h5 class="mt-3">Phòng Tập Gym</h5>
+        <p class="text-muted">Trang bị hiện đại, không gian rộng rãi và sạch sẽ.</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="text-center p-4 bg-white rounded shadow-sm h-100">
+        <div style="font-size: 40px;">🏢</div>
+        <h5 class="mt-3">Trung Tâm Hội Nghị</h5>
+        <p class="text-muted">Phòng họp chuyên nghiệp, phục vụ hội thảo & sự kiện.</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="text-center p-4 bg-white rounded shadow-sm h-100">
+        <div style="font-size: 40px;">🚗</div>
+        <h5 class="mt-3">Dịch Vụ Đưa Đón</h5>
+        <p class="text-muted">Xe đưa đón tận nơi, an toàn và tiện lợi cho khách.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Footer -->
+  <footer>
+    <p>🏨 Địa chỉ: 123 Đường ABC, TP.HCM</p>
+    <p>📞 Điện thoại: 0123 456 789</p>
+    <p>📧 Email: contact@polyhotel.vn</p>
+  </footer>
+
+ <!-- Room list script -->
+<script>
+    const roomList = document.getElementById('room-list');
+    
+    for (let i = 1; i <= 16; i++) {
+      roomList.innerHTML += `
+        <div class="col-md-3 mb-4">
+          <div class="card h-100">
+            <img src="./images/room${i}.jpg" class="card-img-top" alt="Phòng ${i}">
+            <div class="card-body">
+              <h5 class="card-title">Phòng ${i}</h5>
+              <p class="card-text">Mô tả phòng ${i}...</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+</script>
+</body></html>
